@@ -1,0 +1,83 @@
+@import "tailwindcss" source(none);
+
+/* 
+  Tailwind v4 Optimized Source Directives
+  Disables default automatic workspace/parent scanning (which was recursively 
+  scanning the entire C:\Users\prana\ directory due to a parent package.json, 
+  causing Rust SWC memory panics). 
+  We manually target ONLY the local source folders.
+*/
+@source "./**/*.{js,ts,jsx,tsx}";
+@source "../components/**/*.{js,ts,jsx,tsx}";
+@source "../config/**/*.{js,ts,jsx,tsx}";
+@source "../lib/**/*.{js,ts,jsx,tsx}";
+
+:root {
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #151515;
+  --accent-red: #D40000;
+  --accent-gold: #D4AF37;
+  --text-primary: #FFFFFF;
+  --text-secondary: #B0B0B0;
+  --glass: rgba(255, 255, 255, 0.05);
+
+  --font-display: var(--font-cormorant);
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-inter);
+  --font-body-alt: var(--font-manrope);
+  --font-mono: var(--font-dm-mono);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: auto; }
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body), 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading), 'Playfair Display', serif; color: var(--text-primary); }
+
+.display-text { font-family: var(--font-display), 'Cormorant Garamond', serif; }
+.mono-text { font-family: var(--font-mono), 'DM Mono', monospace; }
+.body-alt { font-family: var(--font-body-alt), 'Manrope', sans-serif; }
+
+/* Marble texture overlay utility */
+.marble-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
+}
+
+/* Racing stripe utility */
+.racing-stripe {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 40%,
+    var(--accent-red) 40%,
+    var(--accent-red) 43%,
+    transparent 43%,
+    transparent 47%,
+    var(--accent-gold) 47%,
+    var(--accent-gold) 48%,
+    transparent 48%
+  );
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--accent-red); border-radius: 3px; }
+
+/* Hide scrollbar for testimonial strip */
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Selection color */
+::selection {
+  background-color: var(--accent-red);
+  color: var(--text-primary);
+}
